@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Manahil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#cdbcf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff4e6;--peach:#f9d3b4;--rose:#f4b6cf;--teal:#a9cdd0;--sky:#b9c8ec;--plum:#5a3d86;--ink:#3b2a5e;--night:#1d1433;
+  --hand:'Caveat','Segoe Print',cursive;--script:'Dancing Script','Snell Roundhand',cursive}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--night);overscroll-behavior:none}
+body{font-family:var(--hand);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.app{position:fixed;inset:0;height:100dvh;overflow:hidden;touch-action:pan-y;transition:color 1s}
+.app.dark{color:#fbf3ff}
+
+.bg{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.app[data-bg="a"] .a,.app[data-bg="b"] .b{opacity:1}
+.a{background:radial-gradient(60% 40% at 15% 10%,var(--teal),transparent 70%),radial-gradient(60% 45% at 90% 20%,var(--peach),transparent 70%),
+  radial-gradient(70% 50% at 20% 95%,var(--rose),transparent 70%),radial-gradient(60% 40% at 95% 90%,var(--sky),transparent 70%),var(--cream)}
+.b{background:radial-gradient(60% 40% at 80% 10%,#6b4fa8,transparent 70%),radial-gradient(70% 45% at 10% 70%,#4a3a86,transparent 70%),
+  radial-gradient(50% 35% at 90% 95%,#8a5fb0,transparent 70%),var(--night)}
+.bg::after{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 40%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12%,10%) scale(1.15)}}
+
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.sp{position:absolute;bottom:-20px;border-radius:50%;background:#f6d68a;box-shadow:0 0 8px 1px rgba(246,214,138,.8);opacity:0;animation:up linear forwards}
+@keyframes up{15%{opacity:.85}100%{transform:translateY(-110dvh) translateX(var(--dx));opacity:0}}
+
+.flare{position:absolute;z-index:6;width:60vmax;height:60vmax;left:var(--x,50%);top:var(--y,90%);margin:-30vmax 0 0 -30vmax;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,transparent 38%,rgba(255,120,215,.30) 46%,rgba(143,107,255,.34) 54%,rgba(74,168,255,.26) 62%,transparent 70%);filter:blur(10px)}
+.flare.go{animation:flare 1.5s cubic-bezier(.2,.7,.2,1)}
+@keyframes flare{0%{opacity:0;transform:scale(.05)}18%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+.tg{position:absolute;z-index:20;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,150,225,.55) 28%,rgba(143,107,255,.28) 55%,transparent 72%);animation:tg .9s ease-out forwards}
+@keyframes tg{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+
+.stage{position:absolute;inset:0;z-index:2}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) 32px calc(env(safe-area-inset-bottom,0px) + 120px);
+  opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .8s ease .25s}
+.l{opacity:0;filter:blur(8px);transform:translateY(14px)}
+.slide.active .l{animation:reveal 1.2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*.4s + .55s)}
+@keyframes reveal{to{opacity:1;filter:blur(0);transform:none}}
+h1,h2{font-family:var(--script);font-weight:700;line-height:1.12}
+h1{font-size:clamp(40px,13vw,64px)}
+h2{font-size:clamp(33px,10.5vw,48px)}
+p{font-family:var(--hand);font-weight:500;font-size:clamp(24px,6.9vw,31px);line-height:1.26;max-width:18em;margin-top:14px}
+.soft{opacity:.78;font-size:clamp(21px,5.8vw,26px)}
+.name{background:linear-gradient(90deg,#c9488f,#7d58d6,#c98a3c,#c9488f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;display:inline-block}
+.dark .name{background-image:linear-gradient(90deg,#ffd0ee,#c9b2ff,#f6d68a,#ffd0ee)}
+@keyframes shine{to{background-position:220% 0}}
+.rule{width:64px;height:2px;border-radius:2px;margin:20px auto 4px;background:linear-gradient(90deg,transparent,#c9a24d,transparent)}
+.sign{font-family:var(--script);font-weight:700;font-size:clamp(40px,12vw,56px);margin-top:18px;clip-path:inset(0 100% 0 0);opacity:1;filter:none;transform:none}
+.slide.active .sign{animation:ink 2.2s cubic-bezier(.4,.1,.3,1) forwards;animation-delay:calc(var(--i,0)*.4s + .55s)}
+@keyframes ink{to{clip-path:inset(0 -5% 0 -5%)}}
+
+/* sealed letter */
+.hint{margin-top:26px;font-size:24px;opacity:.7;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.env{position:relative;width:min(76vw,310px);aspect-ratio:3/2;perspective:900px;cursor:pointer;touch-action:manipulation;margin-bottom:6px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env>div{position:absolute;inset:0;border-radius:10px}
+.env .back{background:linear-gradient(135deg,#f3d5e6,#d9cdf3);box-shadow:0 18px 40px rgba(90,61,134,.28)}
+.env .letter{inset:7% 7%;background:#fffaf2;z-index:1;transition:transform 1.1s cubic-bezier(.3,.8,.2,1) .5s;display:grid;place-items:center;
+  font-family:var(--script);font-size:26px;color:var(--plum);box-shadow:0 2px 8px rgba(90,61,134,.15)}
+.env .front{z-index:2;background:linear-gradient(135deg,#fbe3ef,#e4d9fa);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
+.env .flap{z-index:3;background:linear-gradient(160deg,#f6cde2,#cdbcf0);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:50% 0;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s}
+.env .seal{inset:auto;left:50%;top:64%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:4;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffd6ee,#c9488f 55%,#7d58d6);box-shadow:0 4px 14px rgba(125,88,214,.55);
+  font-family:var(--script);font-weight:700;font-size:26px;color:#fff;transition:opacity .4s,transform .5s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;transform:scale(1.6)}
+.env.open .letter{transform:translateY(-52%)}
+.to{font-family:var(--script);font-weight:700;font-size:clamp(34px,10vw,46px);margin-bottom:34px}
+
+.cup{width:132px;height:auto;margin-bottom:14px;overflow:visible}
+.cup .line{stroke:var(--plum)}
+.steam path{fill:none;stroke:var(--plum);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:0;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}35%{opacity:.7}100%{stroke-dashoffset:-20;opacity:0}}
+
+.nav{position:absolute;z-index:10;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.nb{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-size:30px;color:inherit;display:grid;place-items:center;touch-action:manipulation;cursor:pointer;transition:transform .15s,opacity .3s,background 1s}
+.dark .nb{background:rgba(255,255,255,.1);border-color:rgba(246,214,138,.55)}
+.nb:active{transform:scale(.9)}.nb[disabled]{opacity:.22;pointer-events:none}
+.dots{display:flex;gap:9px}
+.dot{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.3;transition:all .5s}
+.dot.on{width:26px;opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.sp{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-bg="a">
+  <div class="bg a"></div><div class="bg b"></div>
+  <div id="fx"></div>
+  <div class="flare" id="flare"></div>
+
+  <div class="stage" id="stage">
+
+    <section class="slide" data-bg="a">
+      <h2 class="to l" style="--i:0">For <span class="name">Manahil</span></h2>
+      <div class="env l" id="env" style="--i:1" role="button" aria-label="Open the letter">
+        <div class="back"></div>
+        <div class="letter">open me</div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">B</div>
+      </div>
+      <p class="hint l" style="--i:3">tap the seal</p>
+    </section>
+
+    <section class="slide" data-bg="a">
+      <svg class="cup l" style="--i:0" viewBox="0 0 160 150" aria-hidden="true">
+        <g class="steam"><path d="M55 48c-10-10 10-18 0-30"/><path d="M80 48c-10-10 10-18 0-30"/><path d="M105 48c-10-10 10-18 0-30"/></g>
+        <path class="line" d="M34 62h92v30c0 26-18 44-46 44s-46-18-46-44z" fill="none" stroke-width="5" stroke-linejoin="round"/>
+        <path class="line" d="M126 72h8c10 0 14 6 14 14s-5 14-16 14h-6" fill="none" stroke-width="5" stroke-linecap="round"/>
+        <path d="M42 70h76v22c0 20-14 34-38 34s-38-14-38-34z" fill="#3b2a5e"/>
+      </svg>
+      <h1 class="l" style="--i:1">First, a cup of coffee.</h1>
+      <p class="l" style="--i:2">An Americano, black and unhurried, exactly how you like it.</p>
+      <p class="l soft" style="--i:3">Sit with it for a moment, <span class="name">Manahil</span>. I have a few things to tell you.</p>
+    </section>
+
+    <section class="slide" data-bg="b">
+      <h2 class="l" style="--i:0">I know it's a lot.</h2>
+      <p class="l" style="--i:1">An entire syllabus in a single day would weigh on anyone.</p>
+      <p class="l" style="--i:2">But I believe in you, and so does everyone who has ever watched you work.</p>
+      <div class="rule l" style="--i:3"></div>
+      <h2 class="l" style="--i:4">So turn the tables.</h2>
+      <p class="l soft" style="--i:5">Show them exactly who you are.</p>
+    </section>
+
+    <section class="slide" data-bg="a">
+      <h2 class="l" style="--i:0">Something I've noticed.</h2>
+      <p class="l" style="--i:1">Most of them have met these topics before, in school and in college.</p>
+      <p class="l" style="--i:2">You come from a medical background, and this is your first time. Yet you stand beside them, and you do better.</p>
+      <div class="rule l" style="--i:3"></div>
+      <p class="l" style="--i:4">That alone proves you were already ahead.</p>
+    </section>
+
+    <section class="slide" data-bg="b">
+      <h1 class="l" style="--i:0">Tomorrow is only<br>a piece of paper.</h1>
+      <p class="l" style="--i:1">And you, <span class="name">Manahil</span>, are everything it wasn't prepared for. Go and take what is yours.</p>
+      <p class="l soft" style="--i:2">Tell me how it went.</p>
+      <div class="sign name" style="--i:3">from Basit</div>
+    </section>
+
+  </div>
+
+  <div class="nav">
+    <button class="nb" id="prev" aria-label="Previous">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nb" id="next" aria-label="Next">›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var app=document.getElementById('app'),fx=document.getElementById('fx'),flare=document.getElementById('flare');
+  var slides=[].slice.call(document.querySelectorAll('.slide')),dotsEl=document.getElementById('dots');
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),env=document.getElementById('env');
+  var cur=-1,locked=false,opened=false,px=innerWidth/2,py=innerHeight*.9;
+  slides.forEach(function(){var d=document.createElement('i');d.className='dot';dotsEl.appendChild(d)});
+  var dots=[].slice.call(dotsEl.children);
+
+  function fire(){flare.style.setProperty('--x',px+'px');flare.style.setProperty('--y',py+'px');
+    flare.classList.remove('go');void flare.offsetWidth;flare.classList.add('go')}
+  function openLetter(){
+    if(opened)return;opened=true;env.classList.add('open');fire();
+    if(navigator.vibrate)navigator.vibrate([15,30,15]);
+    setTimeout(function(){go(1)},1900);
+  }
+  function go(n){
+    if(n<0||n>=slides.length||n===cur||locked)return;
+    if(cur===0&&n===1&&!opened){openLetter();return}
+    locked=true;setTimeout(function(){locked=false},600);
+    if(cur>=0){fire();slides[cur].classList.remove('active')}
+    cur=n;var s=slides[n];s.classList.add('active');
+    app.dataset.bg=s.dataset.bg;app.classList.toggle('dark',s.dataset.bg==='b');
+    dots.forEach(function(d,i){d.classList.toggle('on',i===n)});
+    prev.disabled=n===0;next.disabled=n===slides.length-1;
+    if(navigator.vibrate)navigator.vibrate(8);
+  }
+
+  function spark(){var s=document.createElement('div');s.className='sp';var z=2+Math.random()*4;
+    s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;--dx:'+(Math.random()*70-35)+'px;animation-duration:'+(8+Math.random()*7)+'s';
+    fx.appendChild(s);setTimeout(function(){s.remove()},16000)}
+  for(var i=0;i<8;i++)setTimeout(spark,i*350);setInterval(spark,900);
+
+  function touchGlow(x,y){var g=document.createElement('div');g.className='tg';g.style.left=x+'px';g.style.top=y+'px';app.appendChild(g);setTimeout(function(){g.remove()},950)}
+  var sx=0,sy=0,down=false,lastT=0;
+  app.addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY;touchGlow(px,py);
+    if(!e.target.closest('.nav')){down=true;sx=px;sy=py}});
+  app.addEventListener('pointermove',function(e){if(!down)return;var t=Date.now();if(t-lastT>70){lastT=t;touchGlow(e.clientX,e.clientY)}});
+  app.addEventListener('pointerup',function(e){
+    if(!down)return;down=false;px=e.clientX;py=e.clientY;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1));
+  });
+  app.addEventListener('pointercancel',function(){down=false});
+
+  env.addEventListener('click',openLetter);
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  go(0);
+})();
+</script>
+</body>
+</html>
